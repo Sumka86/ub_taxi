@@ -7,3 +7,25 @@ body{background:linear-gradient(150deg,#101f2c,#172c3b);font-size:15px}header sm
 #city3d,#labels3d{position:absolute;inset:0;width:100%;height:100%;display:none}#labels3d{pointer-events:none}.map.three #city3d,.map.three #labels3d{display:block}.map.three #map{visibility:hidden}.map.three #mini{z-index:2}.map.three .zoom,.map.three #weather,.map.three #maplabel,.map.three #fuel,.map.three #speed,.map.three .legend{z-index:3}#camera3d{font-size:12px;font-weight:800;color:#ffcf48}.map.three .legend{display:none}.map.three{height:53dvh;min-height:300px}@media(max-width:450px){.map.three{height:45dvh;min-height:290px}}#labels3d{z-index:1}
 
 #pace{font-size:11px;padding:4px 6px;min-height:32px;background:#31556a;color:#ffda71}.substats{align-items:center;flex-wrap:wrap;gap:3px}.map.three{border:1px solid #617e8c;box-shadow:0 5px 20px #0004} .stats b{font-variant-numeric:tabular-nums}
+.map.three{height:60dvh;min-height:340px}.controls button{min-height:56px;touch-action:manipulation}@media(max-width:450px){.map.three{height:49dvh;min-height:310px}}
+#navigation{background:#203343;border:1px solid #405d6d;border-radius:12px;padding:8px 10px;display:grid;gap:5px} .navhead{font-size:11px;font-weight:800;letter-spacing:.05em;color:#a9d9f1}.navrow{display:flex;gap:9px;align-items:center;min-width:0}.navrow small{display:block;font-size:10px;color:#b8cbd7}.navrow b{font-size:13px;display:block;overflow-wrap:anywhere}.navletter{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:50%;font-weight:900;color:#fff}.navletter.a{background:#a66a07}.navletter.b{background:#247bc3}.navrow.done{opacity:.65}.navrow.active b{color:#ffdc78}.navdetails{display:flex;gap:5px;align-items:center;flex-wrap:wrap}.navdetails span{flex:1;font-size:12px;font-weight:700}.navdetails button{font-size:11px;min-height:34px;padding:5px 8px}.navdetails #navroute{background:#285779}#navcue{position:absolute;left:8px;bottom:40px;max-width:calc(100% - 56px);background:#102b3aee;color:#fff;border:1px solid #78bce6;border-radius:8px;padding:7px 9px;font-size:12px;font-weight:800;z-index:4;pointer-events:none}#navcue[hidden]{display:none}#mini{width:120px;height:90px}.zoom{top:139px}@media(max-width:450px){#mini{width:100px;height:76px}.zoom{top:125px}.map.three{height:42dvh;min-height:270px}.map{flex:none}.navdetails button{min-height:36px}.controls button{min-height:52px}}
+/* Keep main steering buttons visible on a phone while navigation is expanded. */
+@media(max-width:450px){.controls{position:sticky;bottom:0;z-index:6;background:#101f2cf5;padding:4px 0 max(4px,env(safe-area-inset-bottom));box-shadow:0 -5px 12px #101f2c55}.map.three{height:36dvh;min-height:265px}#navigation{padding:6px 8px;gap:3px}.navrow small{font-size:10px}.navdetails button{min-height:34px}#notice{font-size:12px}}
+/* v0.9 minimal driving layout */
+main{max-width:1120px;min-height:100dvh;gap:6px;padding:8px;display:flex;flex-direction:column}
+header{justify-content:flex-start;gap:8px}header b{margin-right:auto}header #day{font-size:11px}#more{min-width:44px;font-size:21px;padding:4px 10px}
+#start,#help,#pause,#mini,.zoom,#weather,#maplabel,.legend,#navcue,.substats,#canceljob,footer{display:none!important}
+nav button:not(#job){display:none}nav #job{flex:1;min-height:44px;font-size:14px;font-weight:700}
+#navigation{display:none}body.map09 #navigation{display:grid}body.map09 #navroute{display:none}
+#maptoggle{position:absolute;top:9px;left:9px;z-index:5;background:#102b3aef;color:white;font-size:12px;font-weight:700;min-height:44px;padding:8px 12px}
+.stats{gap:4px}.stats>div{padding:6px 7px;border:none}.stats b{font-size:clamp(13px,3.7vw,20px)}
+.map,.map.three{flex:1 0 auto;min-height:340px;height:calc(100dvh - 270px);max-height:none;border-radius:12px;box-shadow:none}
+#fuel{top:10px;right:10px}#speed{bottom:10px;left:10px;font-size:13px}#order{min-height:40px;padding:7px 10px;font-size:13px}body:not(.has-job09) #order{display:none}
+#notice{min-height:16px;max-height:32px;overflow:hidden;font-size:11px;line-height:15px}
+.controls{position:static;box-shadow:none;padding:0;gap:5px;background:none}.controls button{min-height:54px;font-size:14px;padding:6px 2px}nav{flex-wrap:nowrap}
+body.map09 .map{height:calc(100dvh - 380px);min-height:250px}body.map09 .controls{display:none}
+@media(max-width:450px){main{gap:5px;padding:6px}.map.three{height:calc(100dvh - 255px);min-height:300px}.stats>div{padding:5px}.controls button{font-size:12px}.map{min-height:260px}header b{font-size:18px}}
+@media(max-height:650px){.map.three{min-height:210px;height:calc(100dvh - 225px)}.controls button{min-height:44px}body.map09 .map{min-height:200px}}
+body.busy09 nav{display:none}body.osm09 footer{display:block!important}body.map09 .map{height:calc(100dvh - 405px)}
+/* Direction controls stay fully reachable even on short screens. */
+@media(max-width:450px){.map.three{height:calc(100dvh - 270px)}body:not(.has-job09) .map.three{height:calc(100dvh - 265px)}}
