@@ -1,0 +1,4 @@
+[out:json][timeout:35];
+way[highway~"^(primary|secondary|tertiary|residential|unclassified|living_street|primary_link|secondary_link|tertiary_link|trunk|trunk_link)$"](47.89,106.87,47.94,106.96);
+(._;>;);
+out body;

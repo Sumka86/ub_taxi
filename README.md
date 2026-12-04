@@ -1,6 +1,24 @@
-# UB TAXI v0.1
-Static HTML/CSS/JS prototype. No npm dependencies or build required. Vercel: import repo, Framework Preset Other, leave build blank, output root. Usions external iframe SDK script is included; leaderboard score = cumulative game income. All money is fictional. No private API token included. LocalStorage saves money, stats and upgrades, not active trip/location. 
+# UB TAXI v0.3
+HTML5 / Canvas — PC, mobile, Vercel static hosting.
 
-Run locally: `python -m http.server 8000` then http://localhost:8000. Controls: left/up/right arrows or A/W/D, Space stop/start; touch buttons. Automatically follows roads and stops for simulated lights/crossings. Select a turn before junction. Blue line is guidance only. 
+## Ажиллуулах
+ZIP задлаад файлуудыг GitHub repository-ийн root-д оруулна. Vercel: Other, build/install command хоосон, output `.`. HTTPS URL-ийг Usions external iframe URL болгон бүртгэхдээ leaderboard enabled, descending, best score тохируулна. Хувийн API түлхүүр шаардлагагүй, ZIP-д оруулаагүй. SDK нь гадна URL-аас ачаална; ердийн браузер дээр SDK байхгүй бол local тоглолт ажиллана. SDK интеграцийг бодит Usions орчинд туршаагүй. Leaderboard нь client-side нийт орлого тул өрсөлдөөнт хэрэглээнд серверийн баталгаажуулалт шаардлагатай.
 
-Default map is fictional test network, not UB real geography. Settings > real map requests OpenStreetMap Overpass data from central UB; network/CORS/provider limits may prevent it. For stable deployment download the same query once into `roads.json` at project root; automatically loaded. OSM attribution: https://www.openstreetmap.org/copyright. Traffic is simulated, not live. Real-map geometry, navigation, and mobile host not tested. Prototype uses simplified 2D graphics and menu-based services, not physical shops; no NPC car collisions, no Pro mode, no cloud save. Prices and timing are fictional. Usions registry external URLs acceptance requires verification by owner after Vercel deployment; private agent release doc says registration only accepts own Usions upload receipt, so external URL may require separate creator UI. 
+## Тоглох
+Захиалга → авах → A зорчигч → B хүргэх. GPS туслах анх асаалттай; сум товч/гарын A,W,D эсвэл уулзварын дараагийн зангилааг товшиж өөр зам сонгоно. Туслах товчоор автомат маршрут дагахыг унтраана. Space зогсох/явах. Үйлчилгээ, гараж, гэрийг сонгоход ★ цэг рүү явж, очиход цэс нээгдэнэ. Тусламж цэсээр шатахуун, өлсөлт, ядралт хэтэрсэн үед сэргээж болно. Өдрийн 3 аяллын даалгавар 10,000₮. Өмнөх v0.1/v0.2 localStorage хадгалалттай нийцэхээр хуучин түлхүүрийг ашиглана; идэвхтэй захиалга ба байрлал хадгалагдахгүй.
+
+## Газрын зураг
+Анх туршилтын зохиомол хот гарна. Бодит OSM өгөгдөл энэ багцад байхгүй. Тохиргоо → бодит газрын зураг татах эсвэл roads-query.txt-г Overpass Turbo-д ажиллуулж raw JSON экспортлон roads.json нэрээр root-д байрлуулах/файл импортлох. Таталт интернет, CORS болон Overpass үйлчилгээний хязгаарлалтаас хамаарна. OSM зам, нэг чиглэл, гэрлэн дохио, гарцыг боломжтой tags-аар уншина; үйлчилгээний цэгүүд тоглоомын зохиомол байршил. Бүх УБ хотыг хамрахгүй. © OpenStreetMap contributors https://www.openstreetmap.org/copyright
+
+## Туршилт ба хязгаарлалт
+Chromium mobile viewport-д inline HTML/CSS/JS ашиглан локал туршилт хийсэн: захиалга авах, tick-ийг хурдасгаж бүтэн аялал дуусгах, хоолны газар очих/худалдан авах, гаражид очих, машины худалдааны цэс, даалгавар шалгах. Бодит төхөөрөмж, гаднын SDK, Vercel deploy, OSM таталт баталгаажаагүй. График Canvas 2D, 2.5D мэт сүүдэртэй; 3D биш. NPC хөдөлгөөн дүрслэлийн түвшинд, мөргөлдөөн байхгүй. Зам засварын санамсаргүй хаалт туршилтын хотод. Машины худалдаа, гэрийн тавилга энгийн цэсээр. Тоглоомын үнэ, цаг, хурд нь зохиомол баланс.
+
+## v0.4
+- Камер дагах, +/- томруулах, мини зураг (машин ба очих цэг).
+- XP: аялал дуусах бүрд 40 + үнэлгээ × 10 + хугацааны бонус 30; 300 XP тутамд түвшин нэмэгдэнэ.
+- Бороо, цас 90 секунд тутам санамсаргүй солигдоно; хурд буурна. Тохиргооноос гараар сольж туршина.
+- Хөдөлгөөнт NPC дүрслэл, сүүдэртэй барилгын дүрслэл, үндсэн цэс, гаражийн машины SVG зураг, гэрийн тавилгын дүрслэл.
+- Өмнөх хадгалалтын түлхүүр хэвээр. Одоогийн аялал ба камерын байршил хадгалагдахгүй.
+- Бодит OSM өгөгдөл багцад байхгүй; roads.json / JSON импорт / интернет татах сонголт хэвээр. Үйлчилгээний байрлал зохиомол. NPC нь дүрслэлийн түвшинд, мөргөлдөөнгүй. График нь 2D, бүрэн 3D биш.
+- Vercel: Other preset, build/install command шаардлагагүй, root directory ./ . upgrade.js файлыг заавал хамт байршуулна.
+- Туршилт: Node синтакс, Chromium 390×844 дээр локал файлуудыг inline ачаалж камер, цаг агаар, захиалга болон хурдасгасан аяллын XP шалгасан. Гадаад SDK ба OSM сүлжээний туршилт, Vercel deployment, бодит гар утас баталгаажаагүй.
